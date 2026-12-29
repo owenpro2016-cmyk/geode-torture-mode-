@@ -16,7 +16,7 @@ namespace {
         const auto& active = g_challengeManager.activeChallenges();
 
         if (active.empty()) {
-            text += "\\nEsperando retos...";
+            text += "\nEsperando retos...";
             return text;
         }
 
@@ -24,7 +24,7 @@ namespace {
             const auto definition = g_challengeManager.findDefinition(id);
             const auto state = g_challengeManager.stateOf(id);
 
-            text += "\\n";
+            text += "\n";
             if (state == torture::ChallengeState::Failed) {
                 text += "[FALLO] ";
             } else if (state == torture::ChallengeState::Completed) {
