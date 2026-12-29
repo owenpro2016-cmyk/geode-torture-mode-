@@ -1,32 +1,35 @@
 # Torture Mode
 
-A Geometry Dash mod built with Geode.
+A Geometry Dash mod built with Geode for Geometry Dash 2.2091.
 
 ## Development status
 
 - **Phase 1 — Engine foundation:** challenge definitions, state tracking, level lifecycle, and active challenge limits.
 - **Phase 2 — Catalogue and display:** 60 named challenges and an in-game overlay.
-- **Phase 3 — Randomness and timers:** implemented in the engine; gameplay lifecycle hookup and practice-mode exclusion are reserved for Phase 4.
-- **Phase 4 — Gameplay integration and final build:** pending.
+- **Phase 3 — Randomness and timers:** random rounds, 2–5 unique challenges, 8–20 second duration, and an Extreme challenge every fourth round.
+- **Phase 4 — Gameplay integration:** PlayLayer lifecycle hookup, Practice Mode exclusion, round timer updates, reset/quit cleanup, and forced in-game death after a detected rule violation.
 
-## Challenge catalogue
+## Challenge enforcement currently implemented
 
-- 20 Easy
-- 20 Hard
-- 10 Extreme
-- 10 Absurd
+The current runtime can objectively detect these input rules:
 
-## Phase 3 rules
+- **Pulsaciones de máximo 1 segundo:** holding jump for more than 1 second fails the challenge.
+- **Pulsaciones de máximo 2 segundos:** holding jump for more than 2 seconds fails the challenge.
+- **No saltar durante 2 segundos:** pressing jump during the first 2 seconds of that round fails the challenge.
 
-- Each round selects 2–5 unique challenges.
-- Each round lasts a random 8–20 seconds.
-- A new random round is selected when the timer expires.
-- Every fourth round includes at least one Extreme challenge.
-- Absurd challenges remain eligible in every round, including Extreme rounds.
-- The active round and timer reset when the level state is reset.
+The other catalogue entries are currently selectable and visible in the overlay, but their individual visual effects and failure conditions are not implemented yet. They must not be treated as fully playable challenges until their exact rules are defined and tested.
+
+## Practice Mode and lifecycle
+
+- Practice Mode does not start or run challenge rounds.
+- Switching from Practice Mode back to normal mode starts a fresh round.
+- Restarting a level resets the round state.
+- Leaving the level clears the active round and runtime input state.
 
 ## Build
 
-Requires a configured Geode SDK through the `GEODE_SDK` environment variable. The project uses C++20.
+The project targets Geode v6.0.0 and Geometry Dash 2.2091. The GitHub Actions workflow builds an Android64 `.geode` artifact.
 
-The project has not yet been compiled or tested in Geometry Dash. Phase 4 will connect the engine to the correct gameplay lifecycle, exclude Practice Mode, enforce challenge conditions, and produce the Android build.
+**Compatibility note:** Geode v6 is required for the 2.2091 target. Update the Geode Loader on the device before installing this build.
+
+The code has been committed, but it has not yet been compiled or tested inside Geometry Dash. Check the repository's Actions tab for the build result.
