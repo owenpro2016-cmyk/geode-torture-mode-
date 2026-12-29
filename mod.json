@@ -1,0 +1,12 @@
+{
+  "geode": "v5.11.2",
+  "gd": {
+    "android": "2.2091",
+    "win": "2.2091"
+  },
+  "id": "owenpro2016-cmyk.torture-mode",
+  "name": "Torture Mode",
+  "version": "v0.1.0",
+  "developer": "owenpro2016-cmyk",
+  "description": "Randomized Geometry Dash challenges that rotate during a level."
+}
