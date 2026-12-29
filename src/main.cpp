@@ -73,6 +73,10 @@ namespace {
 }
 
 class $modify(TortureModePlayLayer, PlayLayer) {
+    struct Fields {
+        Ref<cocos2d::CCLabelBMFont> challengeLabel;
+    };
+
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
@@ -87,27 +91,27 @@ class $modify(TortureModePlayLayer, PlayLayer) {
             g_challengeManager.endLevel();
         }
 
-        return true;
-    }
-
-    void onEnter() {
-        PlayLayer::onEnter();
-
+        // Create the HUD during init, matching the normal Geode PlayLayer pattern.
+        // Keeping a Ref also avoids relying on a tag lookup every frame.
         auto label = cocos2d::CCLabelBMFont::create(
-            buildChallengeListText(m_isPracticeMode).c_str(), "bigFont.fnt"
+            buildChallengeListText(m_isPracticeMode).c_str(), "chatFont.fnt"
         );
-        if (!label) {
-            log::warn("Torture Mode: could not create the challenge list label.");
-            return;
+        if (label) {
+            auto size = cocos2d::CCDirector::sharedDirector()->getWinSize();
+            label->setAnchorPoint({0.f, 1.f});
+            label->setPosition({6.f, size.height - 16.f});
+            label->setScale(0.5f);
+            label->setOpacity(230);
+            label->setZOrder(1000);
+            label->setTag(kChallengeListTag);
+            this->addChild(label);
+            m_fields->challengeLabel = label;
+        } else {
+            log::error("Torture Mode: failed to create HUD label.");
         }
 
-        auto size = cocos2d::CCDirector::sharedDirector()->getWinSize();
-        label->setAnchorPoint({0.f, 1.f});
-        label->setPosition({12.f, size.height - 12.f});
-        label->setScale(0.42f);
-        label->setZOrder(999);
-        label->setTag(kChallengeListTag);
-        this->addChild(label);
+        log::info("Torture Mode: PlayLayer initialized; practice={}", m_isPracticeMode);
+        return true;
     }
 
     void update(float dt) {
@@ -144,11 +148,9 @@ class $modify(TortureModePlayLayer, PlayLayer) {
             }
         }
 
-        auto label = typeinfo_cast<cocos2d::CCLabelBMFont*>(
-            this->getChildByTag(kChallengeListTag)
-        );
+        auto label = m_fields->challengeLabel.data();
         if (label) {
-            label->setVisible(!m_isPracticeMode);
+            label->setVisible(true);
             const auto text = buildChallengeListText(m_isPracticeMode);
             label->setString(text.c_str());
         }
