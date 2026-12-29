@@ -26,6 +26,7 @@ enum class ChallengeState : std::uint8_t {
 struct ChallengeDefinition {
     ChallengeId id = 0;
     std::string key;
+    std::string name;
     Difficulty difficulty = Difficulty::Easy;
 };
 
