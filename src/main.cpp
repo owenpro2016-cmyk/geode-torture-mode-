@@ -187,7 +187,8 @@ class $modify(TortureModeBaseGameLayer, GJBaseGameLayer) {
     void handleButton(bool down, int button, bool isPlayer1) {
         // Button 1 is the jump input. Only inspect the active PlayLayer,
         // never editor/replay/other gameplay layers.
-        if (g_activeLayer == this && isPlayer1 && button == 1 &&
+        if (g_activeLayer && static_cast<GJBaseGameLayer*>(g_activeLayer) == this &&
+            isPlayer1 && button == 1 &&
             !g_activeLayer->m_isPracticeMode &&
             g_challengeManager.isLevelActive() &&
             !g_challengeManager.hasFailedChallenge()) {
