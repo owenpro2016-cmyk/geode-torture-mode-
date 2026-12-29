@@ -3,19 +3,12 @@
 #include "Challenge.hpp"
 
 #include <optional>
-#include <string>
+#include <random>
 #include <unordered_map>
 #include <vector>
 
 namespace torture {
 
-/**
- * Owns challenge definitions and the state of the current level.
- *
- * Deliberately does not select random challenges, run timers, draw UI,
- * inspect player input, or kill the player. Those responsibilities belong
- * to later development phases.
- */
 class ChallengeManager {
 public:
     bool registerChallenge(const ChallengeDefinition& definition);
@@ -25,6 +18,9 @@ public:
     void endLevel();
 
     bool setActiveChallenges(const std::vector<ChallengeId>& ids);
+    bool startRandomRound();
+    bool updateRoundTimer(float deltaSeconds);
+
     bool completeChallenge(ChallengeId id);
     bool failChallenge(ChallengeId id);
 
@@ -35,14 +31,24 @@ public:
     std::optional<ChallengeDefinition> findDefinition(ChallengeId id) const;
     std::optional<ChallengeState> stateOf(ChallengeId id) const;
 
+    unsigned int roundNumber() const;
+    float secondsRemaining() const;
+    float roundDuration() const;
+
 private:
     std::unordered_map<ChallengeId, ChallengeDefinition> m_definitions;
     std::unordered_map<ChallengeId, ChallengeState> m_states;
     std::vector<ChallengeId> m_activeChallenges;
+    std::vector<ChallengeId> m_previousRound;
     bool m_levelActive = false;
     bool m_hasFailedChallenge = false;
+    unsigned int m_roundNumber = 0;
+    float m_roundDuration = 0.f;
+    float m_secondsRemaining = 0.f;
+    std::mt19937 m_random{std::random_device{}()};
 
     void resetLevelState();
+    float randomRoundDuration();
 };
 
 } // namespace torture
