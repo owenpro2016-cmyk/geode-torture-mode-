@@ -1,42 +1,25 @@
 # Torture Mode
 
-A Geometry Dash mod for Geode that rotates randomized gameplay challenges during normal levels.
+A Geometry Dash mod built with Geode.
 
-## Planned rules
+## Development status
 
-- 60 challenge slots, grouped into Easy, Hard, Extreme, and Absurd.
-- 2–5 active challenges per round.
-- Round duration and active challenge count are randomized.
-- Extreme challenges are scheduled every fourth round.
-- Absurd challenges may appear alongside Extreme challenges.
-- Failing an active challenge causes an in-game death.
-- Practice Mode is excluded.
-- Active challenges are cleared when a level ends; a new level starts with a fresh selection.
+- **Phase 1 — Engine foundation:** challenge definitions, state tracking, level lifecycle, and active challenge limits.
+- **Phase 2 — Catalogue and display:** 60 named challenges registered across four difficulty groups, plus an in-game overlay that lists the currently active challenges.
+- **Phase 3 — Randomness and timers:** pending.
+- **Phase 4 — Gameplay integration and final build:** pending.
 
-## Development phases
+## Challenge catalogue
 
-1. **Engine and structure:** challenge types, definitions, lifecycle, and active-state management.
-2. **Challenge catalogue and display:** add all 60 names and show active challenges in an on-screen list.
-3. **Timer and randomness:** randomized round duration and selection rules.
-4. **Integration:** connect challenge behavior to gameplay, enforce failures, handle Practice Mode and level transitions, then build and test the mod.
+- 20 Easy
+- 20 Hard
+- 10 Extreme
+- 10 Absurd
 
-## Phase 1 status
-
-The initial engine scaffold is in place:
-
-- Challenge difficulty and state types.
-- Challenge definition registry.
-- Level lifecycle management.
-- Validation for 2–5 unique active challenge IDs.
-- State transitions for active, completed, and failed challenges.
-- Clearing active state when a level ends.
-
-The Phase 1 engine deliberately does not implement the timer, random selection, UI, gameplay checks, or instant-death hook yet. Those are reserved for later phases.
+The in-game list is placed near the upper-left corner. It currently shows a waiting message until the round-selection system activates challenges in Phase 3.
 
 ## Build
 
-This project follows the Geode CMake template structure. Build for Android 64-bit with `geode build -p android64` after setting `GEODE_SDK` and installing the Android NDK plus Geode Android64 binaries.
+Requires a configured Geode SDK through the `GEODE_SDK` environment variable. The project uses C++20.
 
-## Status
-
-Early development. Phase 1 source scaffold is committed; a full Android build has not yet been run.
+The repository has not yet been compiled or tested in Geometry Dash. The overlay and catalogue are implementation work in progress.
