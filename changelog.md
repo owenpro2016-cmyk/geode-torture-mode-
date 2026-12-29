@@ -1,17 +1,14 @@
 # Changelog
 
-## v0.3.0 - Phase 3
-- Added random selection of 2–5 unique challenges per round.
-- Added random round durations from 8 to 20 seconds.
-- Added automatic round rotation when the timer expires.
-- Guaranteed at least one Extreme challenge every fourth round.
-- Kept Absurd challenges eligible alongside Extreme challenges.
-- Added round number and remaining-time data for the overlay.
-- Practice Mode exclusion and gameplay lifecycle integration remain for Phase 4.
+## v0.2.0 - Phase 4 integration
+- Connected randomized rounds and timers to the PlayLayer update lifecycle.
+- Disabled challenge rounds in Practice Mode and restarted cleanly when returning to normal mode.
+- Added cleanup on level restart and exit.
+- Added instant in-game failure for detected jump-input violations: 1-second hold limit, 2-second hold limit, and the 2-second no-jump window.
+- Added an Android64 GitHub Actions build workflow.
+- The remaining catalogue entries are registered and displayed, but their individual effects and rule evaluators are still pending.
 
-## v0.2.0 - Phase 2
-- Added all 60 named challenge definitions across four difficulty groups.
-- Added an in-game challenge list overlay.
-
-## v0.1.0
-- Added the initial challenge engine structure.
+## v0.1.0 - Engine and catalogue
+- Added the challenge manager and 60 named challenge definitions.
+- Added randomized round selection and 8–20 second round timers.
+- Added an Extreme challenge every fourth round.
