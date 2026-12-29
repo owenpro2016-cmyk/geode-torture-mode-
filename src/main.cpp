@@ -15,27 +15,19 @@ namespace {
         std::string text = "TORTURE MODE";
         const auto& active = g_challengeManager.activeChallenges();
 
+        text += "\nRonda " + std::to_string(g_challengeManager.roundNumber());
+        text += " | " + std::to_string(static_cast<int>(g_challengeManager.secondsRemaining())) + "s";
+
         if (active.empty()) {
-            text += "\nEsperando retos...";
+            text += "\nEsperando inicio de partida...";
             return text;
         }
 
         for (const auto id : active) {
             const auto definition = g_challengeManager.findDefinition(id);
-            const auto state = g_challengeManager.stateOf(id);
-
-            text += "\n";
-            if (state == torture::ChallengeState::Failed) {
-                text += "[FALLO] ";
-            } else if (state == torture::ChallengeState::Completed) {
-                text += "[OK] ";
-            } else {
-                text += "- ";
-            }
-
+            text += "\n- ";
             text += definition ? definition->name : "Reto desconocido";
         }
-
         return text;
     }
 }
@@ -45,10 +37,8 @@ class $modify(TortureModePlayLayer, PlayLayer) {
         PlayLayer::onEnter();
 
         auto label = cocos2d::CCLabelBMFont::create(
-            buildChallengeListText().c_str(),
-            "bigFont.fnt"
+            buildChallengeListText().c_str(), "bigFont.fnt"
         );
-
         if (!label) {
             log::warn("Torture Mode: could not create the challenge list label.");
             return;
@@ -66,7 +56,9 @@ class $modify(TortureModePlayLayer, PlayLayer) {
     void update(float dt) {
         PlayLayer::update(dt);
 
-        auto label = typeinfo_cast<cocos2d::CCLabelBMFont*>(this->getChildByTag(kChallengeListTag));
+        auto label = typeinfo_cast<cocos2d::CCLabelBMFont*>(
+            this->getChildByTag(kChallengeListTag)
+        );
         if (label) {
             const auto text = buildChallengeListText();
             label->setString(text.c_str());
@@ -76,7 +68,6 @@ class $modify(TortureModePlayLayer, PlayLayer) {
 
 $on_mod(Loaded) {
     torture::registerAllChallenges(g_challengeManager);
-
     log::info(
         "Torture Mode loaded. {} challenge definitions registered.",
         g_challengeManager.definitionCount()
