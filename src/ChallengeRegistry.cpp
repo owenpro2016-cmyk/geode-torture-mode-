@@ -5,7 +5,7 @@
 namespace torture {
 
 void registerAllChallenges(ChallengeManager& manager) {
-    static constexpr std::array<ChallengeDefinition, kPlannedChallengeCount> challenges{{
+    static const std::array<ChallengeDefinition, kPlannedChallengeCount> challenges{{
         {1, "no_music", "Sin música", Difficulty::Easy},
         {2, "short_holds", "Pulsaciones de máximo 1 segundo", Difficulty::Easy},
         {3, "circle_timing", "Salta solo con la señal circular", Difficulty::Easy},
